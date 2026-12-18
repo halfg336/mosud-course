@@ -4,9 +4,9 @@
 **Группа:** ИНБО-22-23  
 **Вариант:** 2
 
-## 1. Исходное отношение и ФЗ
+## Исходное отношение и ФЗ
 
-`stock_flat(warehouse_id, warehouse_city, product_id, category_name, seller_id, seller_city, qty)`
+Исходное отношение: stock_flat(warehouse_id, warehouse_city, product_id, category_name, seller_id, seller_city, qty)
 
 Таблица обозначений:
 
@@ -20,4 +20,29 @@
 | seller_city | Sc |
 | qty | Q |
 
-текст
+
+Таблица из бизнес-правил в функциональные зависимости
+
+| Бизнес-правило | ФЗ |
+| склад в одном городе | `W → Wc` |
+| товар в одной категории | `P → Pc` |
+| продавец в одном городе | `S → Sc` |
+| остаток определяется парой склад-товар | `WP → Q` |
+
+F = { W → Wc,  P → Pc,  S → Sc,  WP → Q }
+
+## Замыкания и ключ
+
+| X | X⁺ |
+|---|---|
+| `{W}` | `{W, Wc}` |
+| `{P}` | `{P, Pc}` |
+| `{S}` | `{S, Sc}` | 
+| `{W,P}` | `{W,P,Wc,Pc,Q}` |
+| `{W,S}` | `{W,S,Wc,Sc}` |
+| `{P,S}` | `{P,S,Pc,Sc}` |
+| `{W,P,S}` | `{W,P,S,Wc,Pc,Sc,Q}` |
+
+Единственный потенциальный ключ: `{warehouse_id, product_id, seller_id}`. Он же и суперключ  
+Группа Prime: W, P, S. Так как входит хотя бы в один потенциальный ключ  
+Группа Non-prime: Wc, Pc, Sc, Q. Так как не входит ни в один ключ  
